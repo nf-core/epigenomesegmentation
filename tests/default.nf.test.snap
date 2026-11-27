@@ -1,0 +1,132 @@
+{
+    "-profile test": {
+        "content": [
+            {
+                "BEDTOOLS_MAKEWINDOWS": {
+                    "bedtools": "2.31.1"
+                },
+                "CUSTOM_BAMCOUNTS": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "CUSTOM_DOWNLOADCHROMSIZES": {
+                    "wget": 1.18
+                },
+                "CUSTOM_FILTERBINS": {
+                    "awk": "4.1.3,"
+                },
+                "CUSTOM_FILTERCHROMSIZES": {
+                    "awk": null,
+                    "sort": "sort (GNU coreutils) 8.32"
+                },
+                "CUSTOM_SHEETBAM": {
+                    "awk": "4.1.3,"
+                },
+                "CUSTOM_SORTREF": {
+                    "awk": null,
+                    "sort": "sort (GNU coreutils) 8.32"
+                },
+                "EPISEGMIX_CONFIG": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "EPISEGMIX_LDMDECODE": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "EPISEGMIX_LDMREPORT": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "EPISEGMIX_LDMTRAIN": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "EPISEGMIX_TRAINCOUNTS": {
+                    "episegmix": "episegmix 1.0.0"
+                },
+                "SAMTOOLS_INDEX": {
+                    "samtools": 1.24
+                },
+                "SAMTOOLS_REHEADER": {
+                    "samtools": 1.24
+                },
+                "Workflow": {
+                    "nf-core/epigenomesegmentation": "v1.0.0dev"
+                }
+            },
+            [
+                "Counts",
+                "Counts/kidney_P0_Histone",
+                "Counts/kidney_P0_Histone/kidney_P0.tab",
+                "Counts/kidney_P0_Histone/kidney_P0.txt",
+                "EpiSegMix",
+                "EpiSegMix/kidney_P0_2",
+                "EpiSegMix/kidney_P0_2/Model",
+                "EpiSegMix/kidney_P0_2/Model/dummy.regions.txt",
+                "EpiSegMix/kidney_P0_2/Model/final-model-kidney_P0_2.json",
+                "EpiSegMix/kidney_P0_2/Model/kidney_P0_2-train-counts-meth.txt",
+                "EpiSegMix/kidney_P0_2/Model/kidney_P0_2-train-counts.txt",
+                "EpiSegMix/kidney_P0_2/Model/kidney_P0_2-train-regions.txt",
+                "EpiSegMix/kidney_P0_2/Model/kidney_P0_2.log",
+                "EpiSegMix/kidney_P0_2/Model/kidney_P0_2.yaml",
+                "EpiSegMix/kidney_P0_2/Plots",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-meanEmission.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-normEmission.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-state-colors.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-stateDistribution.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-stateLength.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-stateMembership.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-statelengthDistribution.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0-transitionMatrix.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0_2-correlation.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0_2-histogram.png",
+                "EpiSegMix/kidney_P0_2/Plots/kidney_P0_report.md",
+                "EpiSegMix/kidney_P0_2/Segmentation",
+                "EpiSegMix/kidney_P0_2/Segmentation/kidney_P0.tab",
+                "EpiSegMix/kidney_P0_2/Segmentation/viterbi_kidney_P0.bed.gz",
+                "IndexFiles",
+                "IndexFiles/kidney_P0",
+                "IndexFiles/kidney_P0/H3K36me3_mm10_kidney_chr12_reduced.nochr.bam",
+                "IndexFiles/kidney_P0/H3K36me3_mm10_kidney_chr12_reduced.nochr.bam.bai",
+                "IndexFiles/kidney_P0/H3K4me3_mm10_kidney_chr12_reduced.nochr.bam",
+                "IndexFiles/kidney_P0/H3K4me3_mm10_kidney_chr12_reduced.nochr.bam.bai",
+                "References",
+                "References/mm10",
+                "References/mm10/filtered_mm10.chrom.sizes.v2",
+                "References/mm10/filtered_mm10_10000bp.bed",
+                "pipeline_info",
+                "pipeline_info/nf_core_epigenomesegmentation_software_versions.yml"
+            ],
+            [
+                "kidney_P0.tab:md5,019882b666e502a2f691f06b4f967421",
+                "kidney_P0.txt:md5,8a9b1be18f6b97470e8874c5a4f10539",
+                "dummy.regions.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "final-model-kidney_P0_2.json:md5,a2264cba4ff4977d6dc271751e192409",
+                "kidney_P0_2-train-counts-meth.txt:md5,d41d8cd98f00b204e9800998ecf8427e",
+                "kidney_P0_2-train-counts.txt:md5,ed158e9823cafa27aa31d40e6ae67b82",
+                "kidney_P0_2-train-regions.txt:md5,897316929176464ebc9ad085f31e7284",
+                "kidney_P0_2.log:md5,305f45c949732d85925554525c4a78e6",
+                "kidney_P0_2.yaml:md5,9f832c7e23bfed14123be28b75e5bee1",
+                "kidney_P0-meanEmission.png:md5,e699eab498d4b0ac0d94e3ee43151895",
+                "kidney_P0-normEmission.png:md5,3d1e43866ce5a5f70acfea3fd3f2b86b",
+                "kidney_P0-state-colors.png:md5,9e8d8ddd97ab92b299a0ea7588d5b293",
+                "kidney_P0-stateDistribution.png:md5,f40c6ef7650fef9887d89a856df660c9",
+                "kidney_P0-stateLength.png:md5,4a84e9504d736d4b3fd855f9e4ee3a85",
+                "kidney_P0-stateMembership.png:md5,a2eb9f7e437857f0978ab99e3180fa3d",
+                "kidney_P0-statelengthDistribution.png:md5,6858c3ad53cc066679756bea335cbd5b",
+                "kidney_P0-transitionMatrix.png:md5,96d182a077a60aedf86373d8f5fc4ad5",
+                "kidney_P0_2-correlation.png:md5,08afdcd135df5c8e9f36f77060919d0b",
+                "kidney_P0_2-histogram.png:md5,c8a59f2440c5985a265a924e227473ce",
+                "kidney_P0_report.md:md5,03506bc8280b12f72ec96261572041de",
+                "kidney_P0.tab:md5,c217da6721e88944ec8eb5085ac3dfe2",
+                "H3K36me3_mm10_kidney_chr12_reduced.nochr.bam:md5,ed56650b7284c400588b7d3a80151795",
+                "H3K36me3_mm10_kidney_chr12_reduced.nochr.bam.bai:md5,8de0d4b3593e42d5a5c7ec144a9f4833",
+                "H3K4me3_mm10_kidney_chr12_reduced.nochr.bam:md5,9f536f2fe4c7ad0d2753f988d18968f8",
+                "H3K4me3_mm10_kidney_chr12_reduced.nochr.bam.bai:md5,840f6a0e5a847742fd9ee5109a6d061d",
+                "filtered_mm10.chrom.sizes.v2:md5,31fa85c4b89a98440dab972545a33f16",
+                "filtered_mm10_10000bp.bed:md5,d6665cc6ce585f5781d87a72441f4a9b"
+            ]
+        ],
+        "timestamp": "2026-11-27T15:13:24.673104831",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
+    }
+}

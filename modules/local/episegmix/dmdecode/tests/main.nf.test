@@ -43,9 +43,22 @@ nextflow_process {
 
         then {
             assert process.success
+
+            // Segmentation is a directory: the last element of the output tuple
+            def tuple    = process.out.Segmentation[0]
+            def segDir   = new File(tuple[-1].toString())
+            def segFiles = segDir.listFiles().sort { it.name }
+
+            def viterbi  = segFiles.find { it.name.endsWith('.bed.gz') }
+            def others   = segFiles.findAll { !it.name.endsWith('.bed.gz') }
+            assert viterbi != null : "no .bed.gz in ${segDir}: ${segFiles*.name}"
+
             assertAll(
                 { assert snapshot(
-                    process.out,
+                    tuple[0..-2],                                   // ids, meta maps, inputs (stable hashes)
+                    others.collect { path(it.toString()) },         // stable files in Segmentation/
+                    viterbi.name,                                   // name only
+                    path(viterbi.toString()).linesGzip.take(10),    // decompressed content, no gzip header
                     process.out.findAll { key, val -> key.startsWith('versions') }
                 ).match() }
             )
