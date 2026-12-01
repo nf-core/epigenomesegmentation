@@ -43,9 +43,30 @@ nextflow_process {
 
         then {
             assert process.success
+
+            // Segmentation channel: flatten the tuple, find the directory holding the results
+            def flat     = process.out.Segmentation[0].flatten()
+            def segDir   = flat.reverse().find { new File(it.toString()).isDirectory() }
+            assert segDir != null : "no Segmentation directory in output: ${flat}"
+
+            def segFiles = new File(segDir.toString()).listFiles().sort { it.name }
+            def viterbi  = segFiles.find { it.name.endsWith('.bed.gz') }
+            def others   = segFiles.findAll { !it.name.endsWith('.bed.gz') }
+            assert viterbi != null : "no .bed.gz in ${segDir}: ${segFiles*.name}"
+
+            // gz bytes and line order are not deterministic: compare sorted decompressed content
+            def vlines = path(viterbi.toString()).linesGzip.sort()
+            def vmd5   = java.security.MessageDigest.getInstance('MD5')
+                            .digest(vlines.join('\n').getBytes('UTF-8'))
+                            .encodeHex().toString()
+
             assertAll(
                 { assert snapshot(
-                    process.out,
+                    flat.findAll { it != segDir },                  // ids, meta maps, inputs (stable hashes)
+                    others.collect { path(it.toString()) },         // stable files in Segmentation/
+                    viterbi.name,                                   // name only, not the gz bytes
+                    vlines.size(),                                  // number of segments
+                    vmd5,                                           // order-independent hash of the content
                     process.out.findAll { key, val -> key.startsWith('versions') }
                 ).match() }
             )

@@ -46,11 +46,11 @@
                 ]
             }
         ],
+        "timestamp": "2026-10-02T13:37:26.775408235",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.04.7"
-        },
-        "timestamp": "2026-10-02T13:37:26.775408235"
+        }
     },
     "Kidney - BAMCOUNTS": {
         "content": [
@@ -66,7 +66,7 @@
                             "paired_end": false,
                             "distribution": "NBI"
                         },
-                        "GM12878.tab:md5,f9defb300b2ec7c97656ffb535dbdf64"
+                        "GM12878.tab:md5,349ee87f0688a54edf9fb67e817b877b"
                     ]
                 ],
                 "1": [
@@ -87,7 +87,7 @@
                             "paired_end": false,
                             "distribution": "NBI"
                         },
-                        "GM12878.tab:md5,f9defb300b2ec7c97656ffb535dbdf64"
+                        "GM12878.tab:md5,349ee87f0688a54edf9fb67e817b877b"
                     ]
                 ],
                 "versions_episegmix": [
@@ -108,10 +108,10 @@
                 ]
             }
         ],
+        "timestamp": "2026-12-01T10:16:14.267955365",
         "meta": {
-            "nf-test": "0.9.3",
-            "nextflow": "25.10.2"
-        },
-        "timestamp": "2026-10-02T16:25:49.973989328"
+            "nf-test": "0.9.5",
+            "nextflow": "25.10.4"
+        }
     }
 }

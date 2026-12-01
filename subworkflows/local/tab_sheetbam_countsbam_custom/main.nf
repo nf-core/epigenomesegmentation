@@ -17,6 +17,10 @@ workflow TAB_SHEETBAM_COUNTSBAM_CUSTOM {
             [ meta.id, meta, bam, bai ]
         }
         .groupTuple()
+        .map { id, metas, bams, bais ->
+            def idx = (0..<bams.size()).toList().sort(false) { bams[it].name }
+            [ id, idx.collect { metas[it] }, idx.collect { bams[it] }, idx.collect { bais[it] } ]
+        }
 
     CUSTOM_SHEETBAM ( ch_in_bam_counts )
     CUSTOM_BAMCOUNTS( CUSTOM_SHEETBAM.out.sheetbam, ch_ref)
