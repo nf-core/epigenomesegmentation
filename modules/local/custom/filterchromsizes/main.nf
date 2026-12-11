@@ -19,8 +19,8 @@ process CUSTOM_FILTERCHROMSIZES {
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: '-v OFS="\\t" \'$1 ~ /^chr([1-9][0-9]?|X|Y)$/ { sub(/^chr/, "", $1); print}\''
-    def prefix   = task.ext.prefix ?: "${chromsizes}"
+	def args = task.ext.args ?: '-v OFS="\\t" \'$1 ~ /^(chr)?([1-9][0-9]?|X|Y)$/ { sub(/^chr/, "", $1); print}\''    
+	def prefix   = task.ext.prefix ?: "${chromsizes}"
 
     """
     awk \\
